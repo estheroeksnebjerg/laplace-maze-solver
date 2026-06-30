@@ -75,7 +75,8 @@ Here $r\sim c$ denotes the relation that node $r$ is connected to node $c$ by so
 
 Finally, this shows that our system of equations can be written in matrix form as $A\hat{u}=b,$ where 
 
-$$ A =
+$$ 
+A =
 \begin{bmatrix}
 1 & 0 &  0 &  \dots & 0 & 0 \\
 a_{2,1} & a_{2,2} & a_{2,3} & \dots & a_{2,M-1} & a_{2,M} \\
@@ -103,7 +104,8 @@ b=
 \vdots \\ 
 0 \\ 
 0
-\end{bmatrix}. $$
+\end{bmatrix}. 
+$$
 
 ### Obtaining the Solution Path
 
