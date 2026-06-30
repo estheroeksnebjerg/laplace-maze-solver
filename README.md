@@ -83,7 +83,7 @@ a_{3,1} & a_{3,2} & a_{3,3} & \dots & a_{3,M-1} & a_{3,M} \\
 \vdots & \vdots  & \vdots & \ddots & \vdots & \vdots \\
 a_{M-1,1} & a_{M-1,2} & a_{M-1,3} & \dots & a_{M-1,M-1} & a_{M-1,M} \\
 0 &  0 & 0 & 0 & 0 & 1
-\end{bmatrix}, \quad \hat{u}=\begin{bmatrix}\hat{u}_1\\\hat{u}_2\\\hat{u}_3\\\vdots\\\hat{u}_{M-1}\\\hat{u}_M\end{bmatrix}, \quad b=\begin{bmatrix}1\\0\\0\\\vdots\\0\\0\end{bmatrix}. $$
+\end{bmatrix}, \quad \hat{u}=\begin{bmatrix}\hat{u}_1 \\ \hat{u}_2 \\ \hat{u}_3 \\ \vdots \\ \hat{u}_{M-1} \\ \hat{u}_M\end{bmatrix}, \quad b=\begin{bmatrix}1 \\ 0 \\ 0 \\ \vdots \\ 0 \\ 0\end{bmatrix}. $$
 
 ### Obtaining the Solution Path
 
