@@ -60,22 +60,22 @@ with $\hat{u}_1=1$ and $\hat{u}_M=0$ from the boundary conditions.
 ### Obtaining a System of Linear Equations
 
 Clearly, $N_i^{(n)\prime} N_j^{(n)\prime}=-1$ for $i\neq j,$ if nodes $i$ and $j$ are connected by element $n$, and $N_i^{(n)\prime} N_i^{(n)\prime}=1.$ If nodes $i$ and $j$ are not connected by element $n$ in the maze graph, then $N_i^{(n)\prime}N_j^{(n)\prime}=0.$ Therefore, the system above is equivalent to 
-$$
-    \sum_{c=1}^M a_{r,c}\hat{u}_c=0, \quad r=2,...,M-1,
-$$
+
+$$ \sum_{c=1}^M a_{r,c}\hat{u}_c=0, \quad r=2,...,M-1, $$
+
 where 
-$$
-a_{r,c}=\begin{cases}
+
+$$ a_{r,c}=\begin{cases}
 -1,        & r\neq c \text{ and }r\sim c, \\
 \deg(r),          & r=c, \\
 0, & \text{otherwise}.
-\end{cases}
-$$
+\end{cases} $$
+
 Here $r\sim c$ denotes the relation that node $r$ is connected to node $c$ by some element, and $\deg(r)$ refers to the degree of node $r$ in the usual graph setting.
 
 Finally, this shows that our system of equations can be written in matrix form as $A\hat{u}=b,$ where 
-$$
-A =
+
+$$ A =
 \begin{bmatrix}
 1 & 0 &  0 &  \dots & 0 & 0 \\
 a_{2,1} & a_{2,2} & a_{2,3} & \dots & a_{2,M-1} & a_{2,M} \\
@@ -83,8 +83,7 @@ a_{3,1} & a_{3,2} & a_{3,3} & \dots & a_{3,M-1} & a_{3,M} \\
 \vdots & \vdots  & \vdots & \ddots & \vdots & \vdots \\
 a_{M-1,1} & a_{M-1,2} & a_{M-1,3} & \dots & a_{M-1,M-1} & a_{M-1,M} \\
 0 &  0 & 0 & 0 & 0 & 1
-\end{bmatrix}, \quad \hat{u}=\begin{bmatrix}\hat{u}_1\\\hat{u}_2\\\hat{u}_3\\\vdots\\\hat{u}_{M-1}\\\hat{u}_M\end{bmatrix}, \quad b=\begin{bmatrix}1\\0\\0\\\vdots\\0\\0\end{bmatrix}.
-$$
+\end{bmatrix}, \quad \hat{u}=\begin{bmatrix}\hat{u}_1\\\hat{u}_2\\\hat{u}_3\\\vdots\\\hat{u}_{M-1}\\\hat{u}_M\end{bmatrix}, \quad b=\begin{bmatrix}1\\0\\0\\\vdots\\0\\0\end{bmatrix}. $$
 
 ### Obtaining the Solution Path
 
