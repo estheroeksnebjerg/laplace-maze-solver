@@ -14,10 +14,9 @@ The solver consists of four main steps:
 ## The Graph Representation of a Maze
 Before solving a maze, it is first mapped to its graph representation. A free cell in the maze is represented by a node and two nodes are connected by an edge if there is no wall between the corresponding free cells. Note that the implementation in this repository does not support diagonal moves and therefore the considered valid moves are: North, West, South and East. Furthermore, we assume square unit length cells. In Figure 1 shows an example of a maze with its graph representation visualized in red on top of it.
 
-<figure style="text-align: center;">
-  <img src="Images/graphrep.jpeg" width="500">
-  <figcaption style="font-style: italic;">Figure 1: A maze and its graph representation shown in red. The black lines represent maze walls.</figcaption>
-</figure>
+![Graph representation of a maze](Images/graphrep.jpeg)
+
+*Figure 1: A maze and its graph representation shown in red. The black lines represent maze walls.*
 
 ## Laplace's Equation and The Finite Element Method
 
@@ -44,12 +43,11 @@ Since every element of the mesh is either a horizontal or vertical unit line seg
 
 $$\int_{\Omega_x} u'v' \,\ \mathrm{d}x + \int_{\Omega_y} u'v' \,\ \mathrm{d}y=0.$$
 
-Assume that our domain contains $M$ nodes and $N$ elements. Let $\hat{u}=\sum_{i=1}^M\hat{u}_iN_i,$ represent the finite element solution, where $\hat{u}_i$ is the function value for the finite element solution in node $i,$ and $N_i$ is the linear basis function associated with node $i.$ Examples of two basis functions are illustrated in Figure 2. 
+Assume that our domain contains $M$ nodes and $N$ elements. Let $\hat{u}=\sum_{i=1}^M\hat{u}_i N_i,$ represent the finite element solution, where $\hat{u}_i$ is the function value for the finite element solution in node $i,$ and $N_i$ is the linear basis function associated with node $i.$ Examples of two basis functions are illustrated in Figure 2. 
 
-<figure style="text-align: center;">
-  <img src="Images/basisfun.png" width="500">
-  <figcaption style="font-style: italic;"> Figure 2: Examples of basis functions related to two nodes in a maze graph representation.</figcaption>
-</figure>
+![Example of basis function](Images/basisfun.png)
+
+*Figure 2: Examples of basis functions related to two nodes in a maze graph representation.*
 
 Clearly, when restricted to a single element, each basis function can be seen as a local basis function of a single variable. Furthermore, on each element at most two basis functions are nonzero. Now, denote $N_i$ restricted to element $n$ by $N^{(n)}_i,$ $i\in\{1,...,M\},$ $n\in\{1,...,N\}.$ Assume without loss of generalization that the entry node is node $1$ and the exit node is node $M$. Inserting the representation of $u$ in the weak formulation and letting $v=N_j,$ $j=2,...,M-1,$ then yields the system of equations
 
@@ -61,15 +59,15 @@ with $\hat{u}_1=1$ and $\hat{u}_M=0$ from the boundary conditions.
 
 ### Obtaining a System of Linear Equations
 
-Clearly, $N^{(n)\prime}_i N^{(n)\prime}_j=-1$ for $i\neq j,$ if nodes $i$ and $j$ are connected by element $n$, and $N_i^{(n)\prime}N_i^{(n)\prime}=1.$ If nodes $i$ and $j$ are not connected by element $n$ in the maze graph, then $N_i ^{(n)\prime}N_j ^{(n)\prime}=0.$ Therefore, the system above is equivalent to 
+Clearly, $N_i^{(n)\prime} N_j^{(n)\prime}=-1$ for $i\neq j,$ if nodes $i$ and $j$ are connected by element $n$, and $N_i^{(n)\prime} N_i^{(n)\prime}=1.$ If nodes $i$ and $j$ are not connected by element $n$ in the maze graph, then $N_i^{(n)\prime}N_j^{(n)\prime}=0.$ Therefore, the system above is equivalent to 
 $$
     \sum_{c=1}^M a_{r,c}\hat{u}_c=0, \quad r=2,...,M-1,
 $$
 where 
 $$
 a_{r,c}=\begin{cases}
--1,        & r\neq c \text{ and }r\sim c, \\[6pt]
-\deg(r),          & r=c, \\[6pt]
+-1,        & r\neq c \text{ and }r\sim c, \\
+\deg(r),          & r=c, \\
 0, & \text{otherwise}.
 \end{cases}
 $$
@@ -79,10 +77,10 @@ Finally, this shows that our system of equations can be written in matrix form a
 $$
 A =
 \begin{bmatrix}
-1 & 0 &  0 &  \dots & 0 & 0\\
-a_{2,1} & a_{2,2} & a_{2,3} & \dots & a_{2,M-1} & a_{2,M}\\
-a_{3,1} & a_{3,2} & a_{3,3} & \dots & a_{3,M-1} & a_{3,M}\\
-\vdots & \vdots  & \vdots & \ddots & \vdots & \vdots\\
+1 & 0 &  0 &  \dots & 0 & 0 \\
+a_{2,1} & a_{2,2} & a_{2,3} & \dots & a_{2,M-1} & a_{2,M} \\
+a_{3,1} & a_{3,2} & a_{3,3} & \dots & a_{3,M-1} & a_{3,M} \\
+\vdots & \vdots  & \vdots & \ddots & \vdots & \vdots \\
 a_{M-1,1} & a_{M-1,2} & a_{M-1,3} & \dots & a_{M-1,M-1} & a_{M-1,M} \\
 0 &  0 & 0 & 0 & 0 & 1
 \end{bmatrix}, \quad \hat{u}=\begin{bmatrix}\hat{u}_1\\\hat{u}_2\\\hat{u}_3\\\vdots\\\hat{u}_{M-1}\\\hat{u}_M\end{bmatrix}, \quad b=\begin{bmatrix}1\\0\\0\\\vdots\\0\\0\end{bmatrix}.
@@ -98,10 +96,9 @@ A path through the maze can therefore be extracted by following the discrete gra
 
 The implementation in this repository assumes mazes represented as a binary 2D array. Here, free cells are represented by ones, while walls are represented by zeros. The outermost walls of a matrix are not included in the representation. A maze and its binary array representation can be seen in Figure 3.
 
-<figure style="text-align: center;">
-  <img src="Images/arrayrep.jpeg" width="500">
-  <figcaption style="font-style: italic;"> Figure 3: A maze and its binary array representation.</figcaption>
-</figure>
+![Binary array representation of maze](Images/arrayrep.jpeg)
+
+*Figure 3: A maze and its binary array representation.*
 
 Given the binary representation, the maze can be mapped to its graph representation, and using also the coordinates of the exit and entry cells the linear system can be assembled.
 
@@ -158,8 +155,6 @@ python solve_maze.py \
 ```
 Will save the output files in the working directory and show the following plot:
 
-<figure style="text-align: center;">
-  <img src="Images/example.png" width="500">
-  <figcaption style="font-style: italic;"> Figure 4: Example of maze solution.</figcaption>
-</figure>
+![Example of maze solution](Images/example.png)
 
+*Figure 4: Example of maze solution.*
