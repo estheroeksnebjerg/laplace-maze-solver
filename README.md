@@ -59,7 +59,7 @@ with $\hat{u}_1=1$ and $\hat{u}_M=0$ from the boundary conditions.
 
 Clearly, $N_i^{(n)\prime} N_j^{(n)\prime}=-1$ for $i\neq j,$ if nodes $i$ and $j$ are connected by element $n$, and $N_i^{(n)\prime} N_i^{(n)\prime}=1.$ If nodes $i$ and $j$ are not connected by element $n$ in the maze graph, then $N_i^{(n)\prime}N_j^{(n)\prime}=0.$ Therefore, the system above is equivalent to 
 
-$$ \sum_{c=1}^M a_{r,c}\hat{u}_c=0, \quad r=2,...,M-1, $$
+$$ \sum_{c=1}^M a_{r,c}\hat{u}_c=0, \quad r=2,\ldots,M-1, $$
 
 where 
 
