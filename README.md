@@ -51,12 +51,7 @@ Assume that our domain contains $M$ nodes and $N$ elements. Let $\hat{u}=\sum_{i
 
 Clearly, when restricted to a single element, each basis function can be seen as a local basis function of a single variable. Furthermore, on each element at most two basis functions are nonzero. Now, denote $N_i$ restricted to element $n$ by $N^{(n)}_i,$ $i\in\{1,...,M\},$ $n\in\{1,...,N\}.$ Assume without loss of generalization that the entry node is node $1$ and the exit node is node $M$. Inserting the representation of $u$ in the weak formulation and letting $v=N_j,$ $j=2,...,M-1,$ then yields the system of equations
 
-$$
-\sum_{i=1}^M \hat{u}_i \left( 
-\int_{\Omega_x} N_i^{\prime} N_j^{\prime} \, \mathrm{d}x
-+
-\int_{\Omega_y} N_i^{\prime} N_j^{\prime} \, \mathrm{d}y \right) =0, \quad j=2,\ldots,M-1,
-$$
+$$\sum_{i=1}^M \hat{u}_i \left( \int_{\Omega_x} N_i^{\prime} N_j^{\prime} \, \mathrm{d}x + \int_{\Omega_y} N_i^{\prime} N_j^{\prime} \, \mathrm{d}y \right) =0, \quad j=2,\ldots,M-1,$$
 
 with $\hat{u}_1=1$ and $\hat{u}_M=0$ from the boundary conditions.
 
