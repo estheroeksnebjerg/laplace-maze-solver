@@ -53,9 +53,9 @@ Clearly, when restricted to a single element, each basis function can be seen as
 
 $$
 \sum_{i=1}^M \hat{u}_i\left(
-\int_{\Omega_x} N_i^{\prime} N_j^{\prime} \,\ \mathrm{d}x
+\int_{\Omega_x} N_i^{\prime} N_j^{\prime} \, \mathrm{d}x
 +
-\int_{\Omega_y} N_i^{\prime} N_j^{\prime} \,\ \mathrm{d}y\right)=0, \quad j=2,\ldots,M-1
+\int_{\Omega_y} N_i^{\prime} N_j^{\prime} \, \mathrm{d}y\right)=0, \quad j=2,\ldots,M-1,
 $$
 
 with $\hat{u}_1=1$ and $\hat{u}_M=0$ from the boundary conditions.
