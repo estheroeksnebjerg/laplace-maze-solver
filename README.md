@@ -109,7 +109,9 @@ $$
 
 The remaining step is to solve $A\hat{u}=b.$ Solving this system yields a function value $\hat{u}_i$ in each node $i,$ $i=1,\ldots,M,$ and because solutions to Laplace's equation are harmonic, the minimum and maximum will be attained at the boundary. This implies that interior nodes do not form strict local extrema.
 
-A path through the maze can therefore be extracted by following the discrete gradient of $\hat{u}$ starting from the entry node and moving toward the exit. In this implmentation, the algorithm selects in each step a neighboring node with a smaller function value, ensuring a non-increasing sequence of values along the path. In cases where multiple neighbors have equal values (due to symmetry or numerical precision), a deterministic tie-breaking strategy is used to continue the descent.
+A path through the maze can therefore be extracted by following the discrete gradient of $\hat{u}$ starting from the entry node and moving toward the exit. In this implementation, the algorithm selects in each step a neighboring node with a smaller function value, ensuring a non-increasing sequence of values along the path. In cases where multiple neighbors have equal values (due to symmetry or numerical precision), a deterministic tie-breaking strategy is used to continue the descent.
+
+*Note that this approach guarantees a valid path from entry to exit, but does not in general yield the shortest path.*
 
 ## Implementation and Usage
 
